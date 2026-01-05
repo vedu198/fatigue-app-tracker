@@ -1,0 +1,4 @@
+class ItemRepository(private val dao: ItemDao) {
+    val items = dao.getAllItems()
+    suspend fun insert(item: ItemEntity) = dao.insert(item)
+}

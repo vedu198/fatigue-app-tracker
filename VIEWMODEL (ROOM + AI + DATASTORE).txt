@@ -1,0 +1,31 @@
+class ItemViewModel(
+    private val repository: ItemRepository,
+    private val preferences: UserPreferences
+) : ViewModel() {
+
+    val items = repository.items
+    val darkMode = preferences.darkModeFlow.stateIn(
+        viewModelScope,
+        SharingStarted.WhileSubscribed(5000),
+        false
+    )
+
+    fun addItem(title: String, description: String) {
+        viewModelScope.launch {
+            val ai = AiAnalyzer.analyze(description)
+            repository.insert(
+                ItemEntity(
+                    title = title,
+                    description = description,
+                    aiResult = ai
+                )
+            )
+        }
+    }
+
+    fun toggleTheme(enabled: Boolean) {
+        viewModelScope.launch {
+            preferences.toggleDarkMode(enabled)
+        }
+    }
+}

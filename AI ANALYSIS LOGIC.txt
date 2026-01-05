@@ -1,0 +1,12 @@
+package domain.ai
+
+object AiAnalyzer {
+    fun analyze(text: String): String {
+        return when {
+            text.length > 50 -> "High confidence insight generated"
+            text.length > 20 -> "Moderate insight detected"
+            text.isNotEmpty() -> "Basic insight generated"
+            else -> "No data provided"
+        }
+    }
+}

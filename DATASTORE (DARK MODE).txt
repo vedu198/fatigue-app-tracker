@@ -1,0 +1,15 @@
+private val Context.dataStore by preferencesDataStore("settings")
+
+class UserPreferences(private val context: Context) {
+
+    companion object {
+        val DARK_MODE = booleanPreferencesKey("dark_mode")
+    }
+
+    val darkModeFlow: Flow<Boolean> =
+        context.dataStore.data.map { it[DARK_MODE] ?: false }
+
+    suspend fun toggleDarkMode(enabled: Boolean) {
+        context.dataStore.edit { it[DARK_MODE] = enabled }
+    }
+}
